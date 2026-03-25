@@ -1,0 +1,27 @@
+import { useSearchParams } from "react-router-dom"
+import { yt_html } from "../assets/assets"
+
+const YtPreview = () => {
+  const [searchParams] = useSearchParams()
+
+  const thumbnail_url = searchParams.get("thumbnail_url") ?? ""
+  const title = searchParams.get("title") ?? ""
+
+ const new_html = yt_html
+  .replace(/{{THUMBNAIL_URL}}/g, thumbnail_url)
+  .replace(/{{TITLE}}/g, title)
+
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black">
+      <iframe
+        srcDoc={new_html}
+        width="100%"
+        height="100%"
+        style={{ border: "none" }}
+      />
+    </div>
+  )
+}
+
+export default YtPreview
